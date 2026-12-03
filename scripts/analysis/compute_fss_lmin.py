@@ -1,4 +1,3 @@
-
 #!/usr/bin/env python3
 
 import argparse
@@ -70,7 +69,6 @@ def lmin_scan_table(
         )
 
     records = []
-    prev = None
 
     for L_min in sizes[:-4]:
         df_fit = tc_df[
@@ -159,28 +157,7 @@ def lmin_scan_table(
             "p_value": float(p_value),
         }
 
-        if prev is None:
-            rec["dnu_sigma"] = np.nan
-            rec["dTc_inf_sigma"] = np.nan
-        else:
-            rec["dnu_sigma"] = (
-                (nu - prev["nu"])
-                / np.sqrt(
-                    dnu**2
-                    + prev["dnu"]**2
-                )
-            )
-
-            rec["dTc_inf_sigma"] = (
-                (Tc_inf - prev["Tc_inf"])
-                / np.sqrt(
-                    dTc_inf**2
-                    + prev["dTc_inf"]**2
-                )
-            )
-
         records.append(rec)
-        prev = rec
 
     if not records:
         raise RuntimeError(

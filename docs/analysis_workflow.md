@@ -31,7 +31,7 @@ data/table_csv/<lattice>/<representation>/     Generated FSS tables (not tracked
 results/figures/<lattice>/<representation>/   Generated figures (not tracked)
 ```
 
-The Git repository contains source code, analysis scripts, documentation, and configuration files, including `data/analysis_parameters/reweighting_windows.csv`. Raw simulation measurements, multihistogram outputs, processed analysis CSVs, FSS tables, and generated figures are **not tracked in Git**. These data products must be generated locally or restored from a separately distributed data archive when available. Once the required processed CSVs have been placed in the directory structure above, the plotting scripts can reproduce the figures without rerunning the production simulations.
+The Git repository contains source code, analysis scripts, documentation, and configuration files, including `data/analysis_parameters/reweighting_windows.csv`. Raw simulation measurements, multihistogram outputs, processed analysis CSVs, FSS tables, and generated figures are **not tracked in Git**. These data products can be generated locally or restored from the external [Zenodo data archive](https://doi.org/10.5281/zenodo.24274386). Once the required processed CSVs have been placed in the directory structure above, the plotting scripts can reproduce the figures without rerunning the production simulations.
 
 ## Workflow overview
 
@@ -297,9 +297,11 @@ $$
 H = -\sum_i p_i\log p_i, \qquad K_{\mathrm{eff}} = e^H.
 $$
 
-The unique-value count is denoted by `K`. The plotted ratios are `K_EC/K_M`, `K_D/K_M`, `Keff_EC/Keff_M`, and `Keff_D/Keff_M`.
+The number of distinct observable values observed in the sample is denoted by `K`. Both `K` and `K_eff` are empirical measures based on a finite sample of recorded configurations. They depend on the sample size and the observed distribution of the observable and do not represent the total number of theoretically attainable values.
 
-**Kolmogorov-Smirnov tests and KS plots have been removed from the current workflow.** Distribution moments are retained in `distribution_shape.csv` for descriptive analysis.
+The plotted ratios are `K_EC/K_M`, `K_D/K_M`, `Keff_EC/Keff_M`, and `Keff_D/Keff_M`.
+
+Distribution moments are stored in `distribution_shape.csv` for descriptive analysis.
 
 ### Commands
 
@@ -325,11 +327,11 @@ data/analysis_csv/<lattice>/<representation>/distribution_resolution/
     entropy_effective_resolution.csv
 ```
 
-The plotting script reads only `entropy_effective_resolution.csv` and does not generate KS-distance figures.
+The plotting script reads only `entropy_effective_resolution.csv`.
 
 ## 6. Figure generation from processed CSVs
 
-**The commands below require processed CSV files to be present locally.** These files are not included in the Git repository. First restore the necessary CSVs under `data/analysis_csv/` and `data/table_csv/` from the separate data archive (once available), or generate them using the analysis steps documented above. The plotting commands do not rerun the simulations, multihistogram reweighting, or statistical-analysis scripts.
+**The commands below require processed CSV files to be present locally.** These files are not included in the Git repository. First restore the necessary CSVs under `data/analysis_csv/` and `data/table_csv/` from the external data archive, or generate them using the analysis steps documented above. The plotting commands do not rerun the simulations, multihistogram reweighting, or statistical-analysis scripts.
 
 ```bash
 for combo in "square cell" "triangular vertex"; do
@@ -574,4 +576,4 @@ These five scripts are supporting diagnostics, not additional steps required to 
 - The raw temperature-dependent observable plots use nonoverlapping block-jackknife errors, with their own autocorrelation-based block-size selection.
 - The simulation runners use `Ndecorr = 10` between saved measurements. In the current implementation, the seed file is reused rather than updated with an independent seed for every run. Neither a lack of detected cross-stream correlation nor reuse of the same seed should be described as evidence of independent random-number initialization.
 
-The diagnostics require raw or prepared simulation data. The figure-reproduction commands require processed CSVs restored from the separate data archive (once available) or generated locally; these inputs are not tracked in Git. The example output directories under `data/analysis_csv/diagnostics/` are choices for organizing newly generated diagnostics; they are **not required input paths** for the principal plotting scripts.
+The diagnostics require raw or prepared simulation data. The figure-reproduction commands require processed CSVs restored from the external data archive or generated locally; these inputs are not tracked in Git. The example output directories under `data/analysis_csv/diagnostics/` are choices for organizing newly generated diagnostics; they are **not required input paths** for the principal plotting scripts.

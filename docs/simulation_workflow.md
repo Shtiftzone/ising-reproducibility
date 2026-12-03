@@ -175,14 +175,16 @@ The measurement files contain:
 | File | Contents |
 |---|---|
 | `mefile.txt` | Magnetization and energy |
-| `bpfile.txt` | Betti numbers of positive-spin complexes |
-| `bnfile.txt` | Betti numbers of negative-spin complexes |
+| `bpfile.txt` | Betti numbers of positive-spin complexes (cell construction only) |
+| `bnfile.txt` | Betti numbers of negative-spin complexes (cell construction only) |
 | `epfile.txt` | Euler characteristic of positive-spin complexes |
 | `enfile.txt` | Euler characteristic of negative-spin complexes |
 | `fpfile.txt` | Cell counts of positive-spin complexes |
 | `fnfile.txt` | Cell counts of negative-spin complexes |
 
-The multihistogram input preparation step uses `mefile.txt`, `epfile.txt`, `enfile.txt`, `fpfile.txt`, and `fnfile.txt`. The Betti-number files are generated but are not used by that step.
+Betti numbers are computed only for the `cell` construction, for both square and triangular lattices. For the `vertex` construction, the Betti-number files are created but remain empty.
+
+The multihistogram input preparation step uses `mefile.txt`, `epfile.txt`, `enfile.txt`, `fpfile.txt`, and `fnfile.txt`. The Betti-number files are not used by that step.
 
 ## Random seed handling
 
@@ -200,20 +202,24 @@ The description above documents the behavior of the code used to produce the sim
 
 ## Execution logs and computational cost
 
-The Bash runners append timing information to:
+When GNU `time` is available, the Bash runners append timing and resource-usage information to:
 
 ```text
 results/square_cell_simulations/simulation_logs_square_cell.txt
 results/triangular_vertex_simulations/simulation_logs_triangular_vertex.txt
 ```
 
-The same naming pattern applies to the other constructions. The runners execute temperatures and lattice sizes sequentially; cluster-level parallelization can be supplied externally.
+The same naming pattern applies to the other constructions.
+
+Each simulation executable is single-threaded and requires only one CPU core. The supplied Bash runners execute temperatures and lattice sizes sequentially and do not implement automatic parallelization.
+
+Parallel execution can be organized externally by running separate simulation tasks for different temperatures or lattice sizes, allocating one CPU core per task. The runners accept custom temperature intervals, allowing the workload to be divided into non-overlapping temperature ranges. Parallelization over lattice sizes can be achieved by invoking the corresponding simulation executables directly.
 
 Full production runs, especially at the largest lattice sizes, can be computationally expensive.
 
 ## Generated data and subsequent analysis
 
-Full simulation outputs are generated locally and are not included in the source-code repository. Large datasets are distributed separately.
+Raw simulation data are not included in the Git repository. The data used in the associated publication are distributed separately through the [Zenodo data archive](https://doi.org/10.5281/zenodo.24274386). Simulation data can also be generated locally using the workflow described above.
 
 Raw measurements are used for multihistogram input preparation, temperature-dependent observables, distribution-resolution analysis, and statistical diagnostics. See:
 

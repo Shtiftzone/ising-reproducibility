@@ -1,4 +1,3 @@
-
 #!/usr/bin/env python3
 
 import argparse
@@ -100,7 +99,6 @@ def fixed_lmax_scan(
         )
 
     records = []
-    prev = None
 
     for L_min in candidate_lmins:
         df_fit = df[
@@ -196,28 +194,7 @@ def fixed_lmax_scan(
             "p_value": float(p_value),
         }
 
-        if prev is None:
-            rec["dnu_sigma"] = np.nan
-            rec["dTc_inf_sigma"] = np.nan
-        else:
-            rec["dnu_sigma"] = (
-                (nu - prev["nu"])
-                / np.sqrt(
-                    dnu**2
-                    + prev["dnu"]**2
-                )
-            )
-
-            rec["dTc_inf_sigma"] = (
-                (Tc_inf - prev["Tc_inf"])
-                / np.sqrt(
-                    dTc_inf**2
-                    + prev["dTc_inf"]**2
-                )
-            )
-
         records.append(rec)
-        prev = rec
 
     if not records:
         raise RuntimeError(

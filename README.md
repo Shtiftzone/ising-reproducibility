@@ -7,7 +7,7 @@ This repository contains the simulation, multihistogram-reweighting, statistical
 
 **Topological signatures of criticality: the Ising case**
 
-Tak-Shing Chan, Pawe≥ D≥otko, Jacek Gulgowski, Biagio Lucini, Mateusz Mas≥owski, and Davide Vadacchino.
+Tak-Shing Chan, Pawe≈Ç D≈Çotko, Jacek Gulgowski, Biagio Lucini, Mateusz Mas≈Çowski, and Davide Vadacchino.
 
 Preprint: [arXiv:2611.23586](https://arxiv.org/abs/2611.23586) (submitted 17 November 2026).
 
@@ -85,7 +85,7 @@ See [software requirements](docs/software_requirements.md) for build details.
 
 ## Reproduce figures from processed CSV files
 
-This is the shortest route when only the plots are needed. First obtain the processed CSV files from the external data archive (once available), or generate them using the analysis scripts, and place them under `data/analysis_csv/` and `data/table_csv/` following the documented directory structure. Then run the following commands from the repository root:
+This is the shortest route when only the plots are needed. First obtain the processed CSV files from the external data archive, or generate them using the analysis scripts, and place them under `data/analysis_csv/` and `data/table_csv/` following the documented directory structure. Then run the following commands from the repository root:
 
 ```bash
 for combo in "square cell" "triangular vertex"; do
@@ -130,9 +130,11 @@ Current runner defaults are:
 | Lattice | Start temperature | End temperature | Step | Configurations |
 |---|---:|---:|---:|---:|
 | Square | 2.22 | 2.32 | 0.0005 | 200 |
-| Triangular | 3.59 | 3.72 | 0.0005 | 200 |
+| Triangular | 3.62 | 3.72 | 0.0005 | 200 |
 
 The optional positional arguments after `cell`/`vertex` override the start temperature, end temperature, step, and number of configurations, in that order. Each simulation results directory uses a `seed.txt` file, initialized to `123456` if absent and subsequently reused.
+
+Each simulation executable is single-threaded. The supplied Bash runners execute simulations sequentially; parallel execution across temperatures or lattice sizes can be organized externally, for example using an HPC job scheduler, with one CPU core allocated per simulation task. See [Simulation workflow](docs/simulation_workflow.md) for details.
 
 ### 2. Generate reweighting temperature grids
 
@@ -297,8 +299,7 @@ Replace the lattice, representation and results directory to analyze the triangu
 
 The distribution-resolution workflow reads raw spin-observable time series at an explicitly selected simulation temperature and produces `distribution_shape.csv` and `entropy_effective_resolution.csv`.
 
-The current figure plots the relative unique-state and entropy-based effective-resolution measures, without Kolmogorov-Smirnov plots.
-
+The current figure plots the relative observed unique-value counts and entropy-based effective-resolution measures. Both measures are computed empirically from finite samples of recorded configurations.
 For example, if the simulation directory `T_2.26900` exists:
 
 ```bash
@@ -317,9 +318,9 @@ Additional scripts under `scripts/analysis/` provide autocorrelation, cross-temp
 
 The Git repository contains source code, scripts, documentation, dependency specifications, and configuration files, including `data/analysis_parameters/reweighting_windows.csv`.
 
-Raw simulation time series, prepared multihistogram input, reweighting outputs, processed analysis CSVs, FSS tables, and generated figures are **not tracked in Git**. They are intended to be distributed separately in a data archive.
+Raw simulation time series, prepared multihistogram input, reweighting outputs, processed analysis CSVs, FSS tables, and generated figures are **not tracked in Git**. They are distributed separately through a data archive hosted on Zenodo.
 
-**External data archive:** link to be added after archival release.
+**External data archive (Zenodo):** [https://doi.org/10.5281/zenodo.24274386](https://doi.org/10.5281/zenodo.24274386).
 
 For full reproduction, place the external simulation and reweighting data in the directory layouts described above (or supply matching directories to scripts that accept path arguments). Alternatively, regenerate the data by running the documented simulation and analysis workflow.
 
@@ -338,6 +339,6 @@ For the exact software versions, see `requirements.txt` and the compiler/build d
 
 When citing the scientific results, please cite [the associated preprint](https://arxiv.org/abs/2611.23586), or the journal article once available.
 
-A `CITATION.cff` file and repository/data archive identifiers can be added as part of the final release.
+When using the archived data, please also cite the [Zenodo data release](https://doi.org/10.5281/zenodo.24274386).
 
 **Licensing:** The repository does not currently contain a top-level `LICENSE` file. Licensing terms should be clarified before the archived release.

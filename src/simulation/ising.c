@@ -18,6 +18,7 @@
 //    Fpfile, Fnfile    - Number of k-faces for positive and negative spins
 //
 //  Copyright (C) 2020 Tak-Shing Chan and Davide Vadacchino
+//  Modifications Copyright (C) 2026 Mateusz Maslowski
 //
 
 #include <stdio.h>
@@ -80,8 +81,18 @@ double dranlux(void)
 
 FILE *file_notna(const char *filename)
 {
-    // Drop missing values
-    return strcmp(filename, "NA") ? fopen(filename, "w") : NULL;
+    // Skip explicitly disabled output files
+    if (strcmp(filename, "NA") == 0)
+        return NULL;
+
+    FILE *stream = fopen(filename, "w");
+
+    if (stream == NULL) {
+        fprintf(stderr, "Couldn't open %s for writing\n", filename);
+        exit(EXIT_FAILURE);
+    }
+
+    return stream;
 }
 
 #ifdef DIM

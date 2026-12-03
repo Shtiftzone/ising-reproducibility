@@ -12,9 +12,11 @@ The workflow is intended for a Unix-like environment, preferably Linux, with:
 - G++ for the C++ multihistogram code and the autocorrelation diagnostics
 - Python 3 and `pip`
 - `awk`, `sed`, `find`, `sort`, `head`, `paste`, `wc`, and other standard command-line utilities
-- GNU `time`, for the `-v` option used by the simulation runners
 
-Some shell scripts use GNU-specific features, such as `sort -V`, and the simulation runners invoke `time -v`. Consequently, the scripts are not guaranteed to run unchanged on every Unix-like system (for example, macOS with its default BSD utilities).
+
+GNU `time` is optional. When available, the simulation runners use `/usr/bin/time -v` or `gtime -v` to report execution time and resource usage. If neither is available, the simulations run without resource-usage reporting.
+
+Some shell scripts use GNU-specific features, such as `sort -V`. Consequently, the scripts are not guaranteed to run unchanged on every Unix-like system (for example, macOS with its default BSD utilities).
 
 The provided Bash runners do not depend on a particular job scheduler. Large production runs can be submitted to a cluster scheduler separately.
 
@@ -127,11 +129,10 @@ The scripts search for the matching header in the source directory by default. N
 
 There are two distinct levels of reproduction:
 
-1. **Figures from processed CSVs.** Install the Python dependencies, obtain the required processed CSVs from the external data archive (once available) or generate them locally, and place them in the documented `data/analysis_csv/` and `data/table_csv/` directories. The plotting scripts can then be run without rebuilding or rerunning the C/C++ simulation and multihistogram programs.
+1. **Figures from processed CSVs.** Install the Python dependencies, obtain the required processed CSVs from the external data archive or generate them locally, and place them in the documented `data/analysis_csv/` and `data/table_csv/` directories. The plotting scripts can then be run without rebuilding or rerunning the C/C++ simulation and multihistogram programs.
 2. **Full simulation and analysis workflow.** Build both C/C++ components, run simulations, prepare multihistogram inputs, perform reweighting, and run the analysis scripts. This requires substantially more computing time and storage.
 
-The Git repository contains source code, scripts, documentation, dependency specifications, and configuration files, including `data/analysis_parameters/reweighting_windows.csv`. Raw simulation data, prepared multihistogram input, reweighting outputs, processed CSVs, tables, and generated figures are not tracked in Git. These data products are intended to be distributed separately through an external data archive. Until the archive is available, they must be generated locally or supplied from existing datasets.
-
+The Git repository contains source code, scripts, documentation, dependency specifications, and configuration files, including `data/analysis_parameters/reweighting_windows.csv`. Raw simulation data, prepared multihistogram input, reweighting outputs, processed CSVs, tables, and generated figures are not tracked in Git. These data products are distributed separately through the [Zenodo data archive](https://doi.org/10.5281/zenodo.24274386) and can also be generated locally using the documented workflow.
 For commands and expected input layouts, see:
 
 - [Simulation workflow](simulation_workflow.md)
