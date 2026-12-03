@@ -12,15 +12,15 @@ if [[ $# -lt 3 || $# -gt 7 ]]; then
     echo "  vertex"
     echo
     echo "Example:"
-    echo "  $0 src/simulation results/triangular_cell_simulations cell 3.59 3.72 0.0005 200"
-    echo "  $0 src/simulation results/triangular_vertex_simulations vertex 3.59 3.72 0.0005 200"
+    echo "  $0 src/simulation results/triangular_cell_simulations cell 3.62 3.72 0.0005 200"
+    echo "  $0 src/simulation results/triangular_vertex_simulations vertex 3.62 3.72 0.0005 200"
     exit 1
 fi
 
 EXECUTABLES_DIR="$1"
 RESULTS_DIR="$2"
 CONSTRUCTION="$3"
-T_START="${4:-3.59}"
+T_START="${4:-3.62}"
 T_END="${5:-3.72}"
 T_STEP="${6:-0.0005}"
 NCONF="${7:-200}"

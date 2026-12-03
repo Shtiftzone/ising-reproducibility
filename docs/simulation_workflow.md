@@ -110,7 +110,7 @@ bash scripts/simulation/run_triangular_2d_simulations.sh \
 The default triangular-lattice parameters are:
 
 ```text
-T_start = 3.59
+T_start = 3.62
 T_end   = 3.72
 T_step  = 0.0005
 Nconf   = 200
@@ -121,7 +121,7 @@ To override the defaults, append the four optional arguments, for example:
 ```bash
 bash scripts/simulation/run_triangular_2d_simulations.sh \
     src/simulation results/triangular_vertex_simulations vertex \
-    3.59 3.72 0.0005 200
+    3.62 3.72 0.0005 200
 ```
 
 ## Monte Carlo updates and measurement spacing
@@ -166,8 +166,8 @@ Temperature directory names use five decimal places. Examples include:
 ```text
 results/square_cell_simulations/T_2.22000/size_128/
 results/square_vertex_simulations/T_2.22000/size_128/
-results/triangular_cell_simulations/T_3.59000/size_128/
-results/triangular_vertex_simulations/T_3.59000/size_128/
+results/triangular_cell_simulations/T_3.62000/size_128/
+results/triangular_vertex_simulations/T_3.62000/size_128/
 ```
 
 The measurement files contain:
