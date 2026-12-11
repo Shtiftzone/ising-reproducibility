@@ -24,7 +24,7 @@ MACRO = -DSSE2 -DAVX2
 
 AUTO = -MM
 
-SRCS = main.cpp ranlxs.cpp MultiHistRW.cpp Autocorr.cpp
+SRCS = main.cpp MultiHistRW.cpp Autocorr.cpp
 
 OBJS = $(SRCS:.cpp=.o)
 

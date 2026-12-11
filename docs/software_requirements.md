@@ -58,17 +58,25 @@ The multihistogram Makefile uses `-O2` and defines `SSE2` and `AVX2` preprocesso
 
 The presence of architecture-related macros makes it particularly important to check compatibility when building on a different platform or CPU architecture. The repository does not currently provide a documented, platform-independent build configuration.
 
-## Bundled C/C++ dependencies
+## C/C++ dependencies
 
-The simulation includes RANLUX source files under:
+The simulation requires RANLUX version 3.4 by Martin Luescher, distributed under the GNU General Public License (GPL).
+
+RANLUX is not bundled with this repository and must be downloaded separately from:
+
+https://luscher.web.cern.ch/luscher/ranlux/
+
+Extract the RANLUX 3.4 archive into `src/simulation/` so that the source files are located under:
 
 ```text
 src/simulation/ranlux-3.4/
 ```
 
-The multihistogram component also includes its required RANLUX implementation (for example, `ranlxs.cpp`). These sources are built locally; a separate RANLUX installation is not required.
+The simulation Makefile expects this directory structure. No modifications to the Makefile are required.
 
-The compilation rules do not specify additional third-party C/C++ libraries beyond the bundled source and the standard toolchain/runtime libraries.
+The multihistogram component uses the C++ standard library random-number generator (`std::mt19937_64`) and does not require RANLUX.
+
+The compilation rules do not specify additional third-party C/C++ libraries beyond these dependencies and the standard toolchain/runtime libraries.
 
 ## Python dependencies
 

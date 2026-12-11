@@ -58,3 +58,6 @@ src/multihistogram/XTERM_VERSION*
 *.svg
 *.eps
 *.pdf
+
+# External RANLUX dependency
+/src/simulation/ranlux-3.4/

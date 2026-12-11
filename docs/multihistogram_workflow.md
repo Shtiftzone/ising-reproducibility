@@ -28,7 +28,7 @@ This builds:
 src/multihistogram/Rw
 ```
 
-The Makefile uses `g++` and the C++ sources in `src/multihistogram/`, including the local autocorrelation and RANLUX implementations. See [Software requirements](software_requirements.md) for additional details.
+The Makefile uses `g++` and the C++ sources in `src/multihistogram/`, including the local autocorrelation implementation. See [Software requirements](software_requirements.md) for additional details.
 
 ## 1. Generate temperature files
 
